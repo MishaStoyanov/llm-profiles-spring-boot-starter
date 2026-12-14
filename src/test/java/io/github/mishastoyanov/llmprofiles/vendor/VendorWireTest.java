@@ -375,6 +375,13 @@ class VendorWireTest {
             });
         }
 
+        /** A local model is loaded on its first call: no timeout has to mean no timeout. */
+        @Test
+        void withoutATimeoutASlowAnswerIsWaitedFor() {
+            server.json(DONE).delay(12_000);
+            withProfile("ollama", server.url(), null, client -> client.call("hi"));
+        }
+
         @Test
         void aSlowAnswerHitsTheTimeout() {
             server.json(DONE).delay(3_000);

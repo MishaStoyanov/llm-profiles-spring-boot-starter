@@ -7,6 +7,11 @@ break the API.
 
 ## [Unreleased]
 
+### Fixed
+- An `ollama` vendor without a `timeout` no longer gives up after a few seconds
+  in an application with Reactor Netty on its classpath, and no longer repeats
+  the generation on every retry because of it.
+
 Nothing has been released yet. What the first release will contain:
 
 ### Profiles and clients

@@ -27,8 +27,8 @@ public class OllamaVendorAdapter implements LlmVendorAdapter {
     }
 
     /**
-     * With a {@code timeout} both clients run on the JDK's HTTP client, which waits that long for
-     * the answer to start. Ollama sends nothing until a non-streamed answer is complete, so for a
+     * Both clients run on the JDK's HTTP client. With a {@code timeout} it waits that long for
+     * the answer to start, and without one for as long as it takes. Ollama sends nothing until a non-streamed answer is complete, so for a
      * call that is the whole call; for a stream the wait between pieces is bounded separately.
      */
     @Override
@@ -38,15 +38,21 @@ public class OllamaVendorAdapter implements LlmVendorAdapter {
             api.baseUrl(vendor.baseUrl());
         }
         Duration timeout = vendor.timeout();
+        // Always a client of our own: the default is picked from the classpath, and Reactor Netty's
+        // gives up on an answer long before a local model has loaded and written it.
+        HttpClient.Builder http = HttpClient.newBuilder();
         if (timeout != null) {
-            HttpClient http = HttpClient.newBuilder().connectTimeout(timeout).build();
-            JdkClientHttpRequestFactory requests = new JdkClientHttpRequestFactory(http);
-            requests.setReadTimeout(timeout);
-            JdkClientHttpConnector connector = new JdkClientHttpConnector(http);
-            connector.setReadTimeout(timeout);
-            api.restClientBuilder(RestClient.builder().requestFactory(requests))
-                    .webClientBuilder(WebClient.builder().clientConnector(connector));
+            http.connectTimeout(timeout);
         }
+        HttpClient client = http.build();
+        JdkClientHttpRequestFactory requests = new JdkClientHttpRequestFactory(client);
+        JdkClientHttpConnector connector = new JdkClientHttpConnector(client);
+        if (timeout != null) {
+            requests.setReadTimeout(timeout);
+            connector.setReadTimeout(timeout);
+        }
+        api.restClientBuilder(RestClient.builder().requestFactory(requests))
+                .webClientBuilder(WebClient.builder().clientConnector(connector));
         OllamaChatModel.Builder model = OllamaChatModel.builder().ollamaApi(api.build());
         if (vendor.maxRetries() != null) {
             model.retryTemplate(retries(vendor.maxRetries()));

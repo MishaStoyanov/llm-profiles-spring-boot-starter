@@ -147,6 +147,13 @@
             <artifactId>spring-ai-client-chat</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Tests only: an application with Reactor Netty on its classpath gets it as the default
+             HTTP client, which has a short read timeout of its own. -->
+        <dependency>
+            <groupId>io.projectreactor.netty</groupId>
+            <artifactId>reactor-netty-http</artifactId>
+            <scope>test</scope>
+        </dependency>
         <!-- Tests only: injection is checked against the constructor @RequiredArgsConstructor
              generates, since that is how most applications will declare it. -->
         <dependency>
