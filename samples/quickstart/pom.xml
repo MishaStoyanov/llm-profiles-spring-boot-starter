@@ -18,7 +18,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <llm-profiles.version>0.1.0</llm-profiles.version>
+        <llm-profiles.version>0.2.0-SNAPSHOT</llm-profiles.version>
         <spring-ai.version>2.0.1</spring-ai.version>
     </properties>
 
