@@ -34,6 +34,3 @@ Releases go to Maven Central through the Central Portal.
    published by hand. A published version cannot be withdrawn.
 6. Set the next snapshot (`X.Y+1.0-SNAPSHOT`), commit, push the commits and
    the tag.
-
-Before the first release the project still needs its final name; see the open
-question in `README.md`.

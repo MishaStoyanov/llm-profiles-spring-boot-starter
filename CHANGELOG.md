@@ -7,12 +7,9 @@ break the API.
 
 ## [Unreleased]
 
-### Fixed
-- An `ollama` vendor without a `timeout` no longer gives up after a few seconds
-  in an application with Reactor Netty on its classpath, and no longer repeats
-  the generation on every retry because of it.
+## [0.1.0] - 2026-12-15
 
-Nothing has been released yet. What the first release will contain:
+The first release.
 
 ### Profiles and clients
 - Vendors and profiles declared under `llm.*`, validated together at startup;
@@ -82,4 +79,5 @@ Nothing has been released yet. What the first release will contain:
 - `llm.accounting.async`: listeners on a thread of their own, with a bounded
   queue that never drops an event.
 
-[Unreleased]: https://github.com/MishaStoyanov/llm-profiles-spring-boot-starter/commits/master
+[Unreleased]: https://github.com/MishaStoyanov/llm-profiles-spring-boot-starter/compare/v0.1.0...master
+[0.1.0]: https://github.com/MishaStoyanov/llm-profiles-spring-boot-starter/releases/tag/v0.1.0

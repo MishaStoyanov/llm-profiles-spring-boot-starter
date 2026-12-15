@@ -2,11 +2,7 @@
 
 [![CI](https://github.com/MishaStoyanov/llm-profiles-spring-boot-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/MishaStoyanov/llm-profiles-spring-boot-starter/actions/workflows/ci.yml)
 
-> **Status: 0.1 and 0.2 feature-complete, not yet released.** Profiles,
-> injection, streaming, the Spring AI bridge, the `anthropic`,
-> `openai-compatible`, `ollama` and `webhook` vendors, prices, the log,
-> Micrometer and JDBC sinks, and profiles changed at runtime from a database
-> work. The name is a working one.
+> **Status: 0.1.0.** Before 1.0 a minor version may break the API.
 
 Named LLM profiles for Spring Boot, declared in YAML and built on top of
 Spring AI.
@@ -17,6 +13,19 @@ through one interface, and every call is accounted for honestly.
 Runnable examples are in [`samples/quickstart`](samples/quickstart) and, for
 n8n workflows used as profiles, [`samples/n8n`](samples/n8n); what changed and
 when is in the [changelog](CHANGELOG.md).
+
+## Installation
+
+```xml
+<dependency>
+    <groupId>io.github.mishastoyanov</groupId>
+    <artifactId>llm-profiles-spring-boot-starter</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+Java 21 or later, Spring Boot 4 and Spring AI 2.0. The vendor libraries are
+optional dependencies: add the ones your profiles use.
 
 ## Why
 
@@ -617,7 +626,3 @@ project extracts that layer into a library. What has to change on the way out:
   `"{{prompt}}"`. Unusual, but it is the difference between escaping being
   the library's job and being every user's. Open to revision once real
   workflows have used it.
-
-## Open questions
-
-- final name
